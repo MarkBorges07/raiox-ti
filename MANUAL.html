@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Operação — Raio-X de TI</title>
+<style>
+*{box-sizing:border-box}
+:root{--tinta:#12263f;--papel:#f4f5f7;--borda:#e0e3e8;--suave:#5a6472;--ok:#0b7a3b;--alerta:#a4281c;--destaque:#d68910}
+body{margin:0;font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a;background:var(--papel)}
+header{background:var(--tinta);color:#fff;padding:38px 32px 30px}
+header h1{margin:0 0 6px;font-size:27px;letter-spacing:-.3px}
+header p{margin:0;opacity:.8;font-size:15px;max-width:70ch}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--borda);padding:11px 32px;display:flex;gap:6px;flex-wrap:wrap;overflow-x:auto}
+nav a{font-size:13px;color:var(--suave);text-decoration:none;padding:5px 11px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:var(--papel);color:var(--tinta)}
+main{max-width:1000px;margin:0 auto;padding:0 32px 70px}
+section{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:28px 30px;margin:26px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--tinta);letter-spacing:-.2px}
+h2 .num{display:inline-block;width:29px;height:29px;line-height:29px;text-align:center;background:var(--tinta);color:#fff;border-radius:8px;font-size:14px;margin-right:10px}
+h3{margin:26px 0 8px;font-size:16px;color:var(--tinta)}
+.sub{color:var(--suave);font-size:14px;margin:0 0 18px}
+p{margin:0 0 13px}
+ul,ol{margin:0 0 13px;padding-left:22px}li{margin-bottom:7px}
+code{background:var(--papel);padding:2px 6px;border-radius:4px;font:13px ui-monospace,Consolas,monospace}
+pre{background:#12263f;color:#e8edf3;padding:15px 17px;border-radius:9px;overflow-x:auto;font:13px/1.55 ui-monospace,Consolas,monospace;position:relative;margin:0 0 13px}
+.copiar{position:absolute;top:9px;right:9px;background:#31506f;color:#fff;border:0;border-radius:5px;padding:4px 10px;font-size:11px;cursor:pointer}
+.copiar:hover{background:#436b93}
+table{width:100%;border-collapse:collapse;margin:0 0 15px;font-size:14.5px}
+th{text-align:left;background:var(--papel);padding:9px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--suave);border-bottom:2px solid var(--borda)}
+td{padding:10px 12px;border-bottom:1px solid #eef0f3;vertical-align:top}
+.fluxo{display:flex;flex-wrap:wrap;gap:9px;align-items:stretch;margin:6px 0 20px}
+.passo{flex:1;min-width:142px;background:var(--papel);border-radius:9px;padding:13px 15px;border-left:3px solid var(--tinta)}
+.passo b{display:block;font-size:13px;margin-bottom:3px}
+.passo span{font-size:12.5px;color:var(--suave)}
+.cx{border-radius:9px;padding:14px 17px;margin:0 0 15px;font-size:14.5px}
+.cx.aviso{background:#fdecea;border-left:4px solid var(--alerta)}
+.cx.bom{background:#eaf6ee;border-left:4px solid var(--ok)}
+.cx.nota{background:#fef6e7;border-left:4px solid var(--destaque)}
+.cx b{display:block;margin-bottom:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.st{background:var(--papel);border-radius:9px;padding:12px 17px;min-width:96px}
+.st b{display:block;font-size:23px;line-height:1.15;color:var(--tinta)}
+.st span{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--suave)}
+.chk{list-style:none;padding:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f2f5}
+.chk input{margin-top:4px;flex-shrink:0;width:16px;height:16px}
+.chk li.feito span{opacity:.45;text-decoration:line-through}
+.diz{border-left:3px solid var(--ok);background:#f7fbf8;padding:11px 15px;border-radius:0 8px 8px 0;margin:0 0 11px;font-size:14.5px}
+.naodiz{border-left:3px solid var(--alerta);background:#fdf8f8;padding:11px 15px;border-radius:0 8px 8px 0;margin:0 0 11px;font-size:14.5px}
+.arq{font:13px ui-monospace,Consolas,monospace;color:var(--tinta);font-weight:600}
+footer{max-width:1000px;margin:0 auto;padding:0 32px 50px;font-size:13px;color:var(--suave)}
+@media print{nav{display:none}section{break-inside:avoid;box-shadow:none}body{background:#fff}}
+@media(max-width:720px){main,header,nav,footer{padding-left:17px;padding-right:17px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Manual de Operação — Raio-X de TI</h1>
+  <p>Tudo o que existe, para que serve e como usar. Objetivo do mês: fechar de 3 a 5 correções de e-mail
+  a R$ 490, trabalhando 30 minutos por dia. Este arquivo é o ponto de partida — comece pela seção 2.</p>
+</header>
+
+<nav>
+  <a href="#oque">1. O que é</a>
+  <a href="#comece">2. Comece aqui</a>
+  <a href="#arquivos">3. Arquivos</a>
+  <a href="#comandos">4. Comandos</a>
+  <a href="#rotina">5. Rotina diária</a>
+  <a href="#oferta">6. Oferta e preço</a>
+  <a href="#falas">7. O que falar</a>
+  <a href="#listas">8. Checklists</a>
+  <a href="#prazo">9. 21 dias</a>
+  <a href="#regras">10. Regras</a>
+  <a href="#problema">11. Deu problema</a>
+</nav>
+
+<main>
+
+<section id="oque">
+  <h2><span class="num">1</span>O que é este sistema</h2>
+  <p class="sub">Em uma frase: ele descobre, sem pedir permissão a ninguém, quais empresas da região estão
+  com o e-mail mal configurado — e te entrega a conversa pronta para vender o conserto.</p>
+
+  <div class="fluxo">
+    <div class="passo"><b>1. Base</b><span>155 empresas de Goiânia e Anápolis, com domínio, segmento e telefone público</span></div>
+    <div class="passo"><b>2. Diagnóstico</b><span>Verifica MX, SPF, DKIM, DMARC e listas de bloqueio usando só DNS público</span></div>
+    <div class="passo"><b>3. Triagem</b><span>Ordena por facilidade de venda e escreve o gancho de abertura de cada empresa</span></div>
+    <div class="passo"><b>4. Painel</b><span>Um HTML com tudo: busca, filtro, gancho para copiar e link de WhatsApp</span></div>
+    <div class="passo"><b>5. Você</b><span>5 mensagens por dia, com o PDF do diagnóstico anexado</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="st"><b>155</b><span>empresas</span></div>
+    <div class="st"><b>2</b><span>quente</span></div>
+    <div class="st"><b>107</b><span>morno</span></div>
+    <div class="st"><b>16</b><span>frio</span></div>
+    <div class="st"><b>16</b><span>marca</span></div>
+    <div class="st"><b>158</b><span>relatórios prontos</span></div>
+  </div>
+
+  <div class="cx bom">
+    <b>Por que isso funciona</b>
+    O diagnóstico usa apenas informação pública do domínio. Você não precisa de acesso, senha nem
+    autorização para rodá-lo. Isso permite chegar na conversa com o problema <em>já diagnosticado e em
+    PDF</em> — você não está vendendo, está avisando. É a diferença entre ser ignorado e ser lido.
+  </div>
+</section>
+
+<section id="comece">
+  <h2><span class="num">2</span>Comece aqui — 15 minutos, hoje</h2>
+  <p class="sub">Faça nesta ordem. Os dois primeiros itens são administrativos e podem travar todo o resto.</p>
+
+  <ul class="chk">
+    <li><input type="checkbox"><span><b>Confirme se você pode emitir nota.</b> Tem MEI ou CNPJ ativo?
+      Sem isso o cliente pessoa jurídica trava na hora de pagar. Se não tiver, abrir MEI leva um dia e é online.</span></li>
+    <li><input type="checkbox"><span><b>Leia a cláusula de exclusividade do seu contrato de trabalho.</b>
+      Define se você pode atender empresas do ramo do seu empregador. As 18 empresas de saúde do painel
+      dependem disso — as outras 137 não.</span></li>
+    <li><input type="checkbox"><span><b>Abra o painel</b> (<span class="arq">Relatorios\painel-prospects.html</span>)
+      e dê uma olhada. É a sua ferramenta de trabalho diária.</span></li>
+    <li><input type="checkbox"><span><b>Leia o roteiro completo uma vez</b>
+      (<span class="arq">Comercial\Roteiro-Completo.md</span>). Uma vez só — depois use a Cola do final.</span></li>
+    <li><input type="checkbox"><span><b>Separe os 5 primeiros.</b> Filtre por QUENTE e MORNO, comece pelos
+      escritórios de contabilidade. Eles são cliente e canal ao mesmo tempo.</span></li>
+  </ul>
+
+  <div class="cx nota">
+    <b>Por que começar pelos contadores</b>
+    Cinco dos seus melhores prospects são escritórios de contabilidade, e cada um atende de 150 a 300
+    empresas. Você conserta o e-mail do escritório por R$ 490 e, na entrega, propõe rodar o diagnóstico
+    nos clientes dele com 20% de comissão. Um parceiro fechado vale mais que a lista inteira.
+  </div>
+</section>
+
+<section id="arquivos">
+  <h2><span class="num">3</span>Mapa dos arquivos</h2>
+  <p class="sub">O que abrir e quando. Você vai usar de verdade só os quatro primeiros.</p>
+
+  <table>
+    <thead><tr><th style="width:38%">Arquivo</th><th>Para que serve</th></tr></thead>
+    <tbody>
+      <tr><td><span class="arq">Relatorios\painel-prospects.html</span></td>
+          <td><b>Sua ferramenta diária.</b> 155 empresas ordenadas por facilidade de venda, com busca,
+          filtro, gancho para copiar, link de WhatsApp e checkbox de progresso.</td></tr>
+      <tr><td><span class="arq">Comercial\Roteiro-Completo.md</span></td>
+          <td><b>O que falar.</b> Da primeira mensagem ao fechamento: gatilhos, objeções, preço, entrega
+          e os roteiros de parceria. Tem uma Cola de uma tela no final.</td></tr>
+      <tr><td><span class="arq">Comercial\Abordagem.md</span></td>
+          <td>As mensagens de primeiro contato, uma por tipo de achado. Copiar, trocar os colchetes, enviar.</td></tr>
+      <tr><td><span class="arq">Relatorios\*.html</span> (158)</td>
+          <td>Um relatório por empresa. Abrir, <code>Ctrl+P</code>, salvar como PDF, anexar na mensagem.</td></tr>
+      <tr><td><span class="arq">Comercial\Oferta-Blindagem-Email.md</span></td>
+          <td>O produto, o escopo fechado, os três preços e a meta realista do mês.</td></tr>
+      <tr><td><span class="arq">Comercial\Contrato-Prestacao-Servicos.md</span><br>
+              <span class="arq">Comercial\Termo-Autorizacao-Auditoria.md</span></td>
+          <td><b>Obrigatórios antes de alterar qualquer domínio de terceiro.</b> Mande assinado antes de
+          tocar na zona DNS do cliente.</td></tr>
+      <tr><td><span class="arq">Comercial\base-empresas.csv</span></td>
+          <td>A base de 155 empresas. É aqui que você adiciona empresa nova.</td></tr>
+      <tr><td><span class="arq">Comercial\Fontes-de-Prospeccao.md</span></td>
+          <td>Onde achar mais empresas quando a lista acabar, em ordem de conversão.</td></tr>
+      <tr><td><span class="arq">Relatorios\_historico\</span></td>
+          <td>Rodadas antigas. Pode ignorar — está aí só para conferência.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="comandos">
+  <h2><span class="num">4</span>Os comandos</h2>
+  <p class="sub">Abra o PowerShell na pasta do projeto. São só três comandos, e você raramente precisa deles.</p>
+
+  <h3>Adicionar empresas novas e refazer tudo</h3>
+  <p>Edite <span class="arq">Comercial\base-empresas.csv</span> acrescentando linhas no formato
+  <code>dominio,Empresa,Segmento,Cidade,Telefone</code>. Depois:</p>
+  <pre><button class="copiar">copiar</button>cd C:\Projetos\raiox-ti
+Import-Csv .\Comercial\base-empresas.csv | ForEach-Object { "$($_.Dominio);$($_.Empresa)" } |
+    Set-Content .\Comercial\_triagem-input.txt -Encoding UTF8
+.\Produtos\Invoke-TriagemLote.ps1 -Arquivo .\Comercial\_triagem-input.txt `
+    -Saida .\Relatorios\triagem-completa.csv -MinimoTemperatura 0
+.\Produtos\New-PainelProspects.ps1 -Base .\Comercial\base-empresas.csv `
+    -Triagem .\Relatorios\triagem-completa.csv -Abrir</pre>
+  <p class="sub">Leva cerca de 40 minutos para 155 domínios. Rode e vá fazer outra coisa.</p>
+
+  <h3>Verificar uma empresa só</h3>
+  <pre><button class="copiar">copiar</button>cd C:\Projetos\raiox-ti
+.\Produtos\Invoke-EmailDiagnostico.ps1 -Dominio empresa.com.br -Empresa "Nome da Empresa" -AbrirRelatorio</pre>
+  <p class="sub">Use quando alguém te indicar uma empresa. Sai o relatório na hora, pronto para PDF.</p>
+
+  <h3>Refazer só o painel</h3>
+  <pre><button class="copiar">copiar</button>cd C:\Projetos\raiox-ti
+.\Produtos\New-PainelProspects.ps1 -Base .\Comercial\base-empresas.csv `
+    -Triagem .\Relatorios\triagem-completa.csv -Abrir</pre>
+  <p class="sub">Segundos. Use depois de corrigir um telefone ou nome na base.</p>
+</section>
+
+<section id="rotina">
+  <h2><span class="num">5</span>A rotina diária — 30 minutos</h2>
+  <p class="sub">Cinco abordagens por dia. Não cem. Prospect que responde e fica sem retorno não volta,
+  e cem por dia gera mais resposta do que você consegue atender depois do trabalho.</p>
+
+  <table>
+    <thead><tr><th style="width:80px">Tempo</th><th>O que fazer</th></tr></thead>
+    <tbody>
+      <tr><td><b>5 min</b></td><td>Abra o painel. Pegue as 5 primeiras empresas ainda sem checkbox marcado,
+        de cima para baixo.</td></tr>
+      <tr><td><b>10 min</b></td><td>Para cada uma: abra o relatório pelo link da linha, <code>Ctrl+P</code>,
+        salve como PDF.</td></tr>
+      <tr><td><b>10 min</b></td><td>Copie o gancho no botão, cole no WhatsApp, ajuste o nome, anexe o PDF, envie.
+        Marque o checkbox.</td></tr>
+      <tr><td><b>5 min</b></td><td>Responda quem respondeu ontem. Faça o follow-up de quem completou dois dias
+        de silêncio — <b>uma vez só</b>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cx nota">
+    <b>A conta do mês</b>
+    5 por dia × 21 dias = 105 abordagens. Com taxa de contato de 40% e fechamento de 30%, dá
+    <b>3 a 4 vendas</b>, ou R$ 1.470 a R$ 1.960. Usando sua rede pessoal em vez de lista fria, o contato
+    sobe para perto de 90% e a conta vira 5 a 6 vendas. <b>Comece pelos que já te conhecem.</b>
+  </div>
+</section>
+
+<section id="oferta">
+  <h2><span class="num">6</span>A oferta e o preço</h2>
+  <p class="sub">Três opções. A do meio é a que você quer vender, e as outras duas existem para isso.</p>
+
+  <table>
+    <thead><tr><th style="width:60px"></th><th>O que é</th><th style="width:110px">Preço</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td>Só o diagnóstico em PDF, com plano de ação. Vocês aplicam internamente.</td><td>R$ 190</td></tr>
+      <tr style="background:#f7fbf8"><td><b>B</b></td><td><b>Blindagem completa</b> — diagnóstico + correção de SPF, DKIM e DMARC
+        + relatório depois comprovando. 48 horas.</td><td><b>R$ 490</b></td></tr>
+      <tr><td><b>C</b></td><td>Blindagem + 3 meses de acompanhamento mensal.</td><td>R$ 890</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>Pagamento:</b> metade na aprovação, metade na entrega. Pix, sem parcelar.</p>
+
+  <h3>O que NÃO entra — diga isso antes de fechar</h3>
+  <p>Migração de e-mail, criação de caixa, suporte a Outlook, treinamento de usuário e remoção de
+  blacklist que dependa de terceiro. Sem essa frase, "blindagem" vira "cuida do meu e-mail para sempre".</p>
+
+  <div class="cx nota">
+    <b>Por que R$ 490 e não R$ 900</b>
+    É abaixo do valor em que um dono de PME precisa consultar alguém. Acima de uns R$ 800 a resposta
+    vira "deixa eu ver com meu sócio" — e "deixa eu ver" em setembro é um não. Seu custo de execução é
+    de 1 a 2 horas, quase tudo em edição de zona DNS.
+  </div>
+</section>
+
+<section id="falas">
+  <h2><span class="num">7</span>O que falar — resumo</h2>
+  <p class="sub">O roteiro completo está em <span class="arq">Comercial\Roteiro-Completo.md</span>.
+  Aqui está o essencial para ter na tela.</p>
+
+  <h3>A sequência</h3>
+  <div class="fluxo">
+    <div class="passo"><b>PDF em mãos</b><span>nunca mande mensagem sem o anexo</span></div>
+    <div class="passo"><b>Mensagem</b><span>termine sempre em pergunta</span></div>
+    <div class="passo"><b>Confirme a dor</b><span>deixe ele descrever o problema</span></div>
+    <div class="passo"><b>Explique em 30s</b><span>sem uma sigla sequer</span></div>
+    <div class="passo"><b>Preço ancorado</b><span>e então silêncio</span></div>
+    <div class="passo"><b>Feche</b><span>autorização + lista de sistemas</span></div>
+  </div>
+
+  <h3>Frases que funcionam</h3>
+  <div class="diz">"Você está perdendo pedido e nem sabe."</div>
+  <div class="diz">"Hoje qualquer um consegue mandar e-mail em nome de vocês — é assim que funciona o golpe do boleto."</div>
+  <div class="diz">"Pode conferir sozinho no mxtoolbox, vai aparecer o mesmo."</div>
+  <div class="diz">"Não preciso de acesso ao servidor de e-mail nem à rede de vocês."</div>
+  <div class="diz">"Se não for prioridade agora, o relatório é seu de qualquer forma."</div>
+
+  <h3>Frases que matam a venda</h3>
+  <div class="naodiz">"Tudo bem? Deixa eu me apresentar…" — vá direto ao achado.</div>
+  <div class="naodiz">"É só configurar uns registros SPF no DNS." — jargão afasta o dono.</div>
+  <div class="naodiz">"Faço por R$ 300 para você." — descontou antes de existir objeção.</div>
+  <div class="naodiz">"Posso cuidar de toda a TI de vocês." — escopo aberto vira suporte de impressora de graça.</div>
+
+  <div class="cx aviso">
+    <b>O erro que mais mata venda</b>
+    Quando a pessoa responde, o instinto é despejar a solução. Não faça. Pergunte primeiro:
+    <em>"acontece mais com cliente de algum provedor específico, tipo Gmail ou Outlook, ou é geral?"</em>
+    A resposta quase não importa — o que importa é que ele descreve o problema em voz alta, e aí o
+    problema passa a ser dele, não seu.
+  </div>
+</section>
+
+<section id="listas">
+  <h2><span class="num">8</span>Checklists</h2>
+
+  <h3>Antes de abordar cada empresa</h3>
+  <ul class="chk">
+    <li><input type="checkbox"><span>PDF do relatório gerado e salvo</span></li>
+    <li><input type="checkbox"><span>Gancho copiado do painel, com o nome da pessoa ajustado</span></li>
+    <li><input type="checkbox"><span>Não é empresa marcada <em>verificar exclusividade</em> — ou já checei o contrato</span></li>
+    <li><input type="checkbox"><span>A mensagem termina em pergunta</span></li>
+    <li><input type="checkbox"><span>Não tem nenhuma sigla técnica no texto</span></li>
+  </ul>
+
+  <h3>No fechamento — o item 3 é obrigatório</h3>
+  <ul class="chk">
+    <li><input type="checkbox"><span>Escopo do que <b>não</b> entra dito com todas as letras</span></li>
+    <li><input type="checkbox"><span>Termo de autorização enviado e assinado <b>antes</b> de tocar no domínio</span></li>
+    <li><input type="checkbox"><span><b>Perguntei quais sistemas mandam e-mail em nome deles</b> — funcionários,
+      emissor de nota, cobrança, marketing</span></li>
+    <li><input type="checkbox"><span>50% recebido antes de começar</span></li>
+  </ul>
+
+  <div class="cx aviso">
+    <b>Por que o item 3 não pode ser pulado</b>
+    Se um sistema legítimo ficar de fora da autorização de envio, ele para de entregar e-mail — e você
+    vira o cara que derrubou o e-mail da empresa. É o único jeito de esse serviço dar errado. Pergunte
+    sempre, e confirme por escrito.
+  </div>
+
+  <h3>Na entrega</h3>
+  <ul class="chk">
+    <li><input type="checkbox"><span>Relatório de antes e de depois enviados juntos</span></li>
+    <li><input type="checkbox"><span>Expliquei o que mudou em uma frase, sem jargão</span></li>
+    <li><input type="checkbox"><span><b>Pedi duas indicações</b></span></li>
+    <li><input type="checkbox"><span><b>Ofereci o acompanhamento mensal</b> com a saída fácil no fim</span></li>
+    <li><input type="checkbox"><span>Se for contador ou agência: propus a parceria de 20%</span></li>
+  </ul>
+</section>
+
+<section id="prazo">
+  <h2><span class="num">9</span>Os 21 dias</h2>
+  <table>
+    <thead><tr><th style="width:120px">Quando</th><th>O quê</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hoje</b></td><td>Checklist da seção 2. Confirmar MEI e ler a cláusula de exclusividade.</td></tr>
+      <tr><td><b>Dias 1–3</b></td><td>Os 2 QUENTE e os 5 melhores contadores. São os que têm problema real e verdadeiro.</td></tr>
+      <tr><td><b>Dias 4–12</b></td><td>Os MORNO, 5 por dia. Entregue no mesmo fim de semana em que fechar.</td></tr>
+      <tr><td><b>Dias 13–18</b></td><td>Segunda leva de MORNO e os 16 de faixa MARCA, com o discurso de proteção de marca.</td></tr>
+      <tr><td><b>Dias 19–21</b></td><td>Fechar pendências. Cobrar quem ficou de responder. Entregar tudo que fechou.</td></tr>
+      <tr><td><b>Em toda entrega</b></td><td>Duas indicações + oferta do mensal. É daqui que sai a recorrência de novembro.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="regras">
+  <h2><span class="num">10</span>Regras inegociáveis</h2>
+  <ol>
+    <li><b>Autorização por escrito antes de alterar qualquer domínio de terceiro.</b> O diagnóstico usa só
+      DNS público e não precisa de autorização. A correção precisa, sempre, sem exceção nem para conhecido.</li>
+    <li><b>Nunca no horário, no equipamento ou com credencial do empregador.</b> E nada de usar a lista de
+      contatos do celular da empresa: a base é dela, as relações que você construiu é que são suas.</li>
+    <li><b>Nunca invente diagnóstico.</b> Quando a verificação é inconclusiva, o relatório diz isso. DKIM
+      não localizado <em>não prova ausência</em> e nunca deve ser usado como abertura de conversa.</li>
+    <li><b>Escopo fechado.</b> O que não está na lista do que entra é orçamento novo.</li>
+    <li><b>Nunca prometa 24x7.</b> Você tem emprego fixo. Dias úteis e sábado agendado.</li>
+    <li><b>Nada de disparo em massa.</b> Além de queimar seu número, é exatamente o que você se propõe a
+      consertar. Cinco por dia.</li>
+  </ol>
+</section>
+
+<section id="problema">
+  <h2><span class="num">11</span>Se der problema</h2>
+
+  <h3>"O painel abriu sem os dados / a tabela está vazia"</h3>
+  <p>O CSV da triagem não foi encontrado. Rode o comando de refazer o painel (seção 4) conferindo se o
+  caminho <span class="arq">Relatorios\triagem-completa.csv</span> existe.</p>
+
+  <h3>"Um monte de empresa apareceu como DOMINIO NAO RESOLVE"</h3>
+  <p>Em lote grande o servidor de DNS começa a limitar consultas. A triagem já tenta duas vezes antes de
+  concluir que o domínio está morto, mas se aparecerem muitos de uma vez, rode de novo mais tarde. Os que
+  forem realmente mortos vão repetir o resultado.</p>
+
+  <h3>"O cliente disse que o e-mail parou depois da correção"</h3>
+  <p>Quase sempre é um sistema que ficou de fora da autorização de envio — o item 3 do checklist de
+  fechamento. Peça a ele qual sistema parou, acrescente na configuração e resolva na hora. É por isso que
+  aquela pergunta é obrigatória.</p>
+
+  <h3>"Acabaram os prospects"</h3>
+  <p><span class="arq">Comercial\Fontes-de-Prospeccao.md</span> tem as fontes em ordem de conversão. A de
+  maior volume é a base pública de CNPJ da Receita Federal, filtrável por CNAE e município — dá milhares
+  de uma vez. Acrescente na <span class="arq">base-empresas.csv</span> e rode o comando da seção 4.</p>
+
+  <h3>"Não sei se posso abordar determinada empresa"</h3>
+  <p>Se ela aparece no painel com a etiqueta vermelha <em>verificar exclusividade</em>, é do mercado do seu
+  empregador. Leia a cláusula do contrato antes. Na dúvida, deixe para depois — sobram 137 empresas sem
+  nenhuma restrição.</p>
+</section>
+
+</main>
+
+<footer>
+  <p><b>Raio-X de TI</b> — manual de operação. Gerado em 09/09/2026.
+  Projeto em <span class="arq">C:\Projetos\raiox-ti</span>.</p>
+  <p>Os checkboxes desta página são só para conferência visual e não são salvos ao recarregar.
+  O progresso real das abordagens é marcado no painel de prospects.</p>
+</footer>
+
+<script>
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.copiar');
+  if(!b) return;
+  var txt = b.parentNode.textContent.replace(/^copiar/, '').trim();
+  function ok(){ var o=b.textContent; b.textContent='copiado'; setTimeout(function(){b.textContent=o}, 1400); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok); }
+  else { var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t);
+         t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); }
+});
+document.addEventListener('change', function(ev){
+  if(ev.target.type!=='checkbox') return;
+  var li = ev.target.closest('.chk li');
+  if(li) li.classList.toggle('feito', ev.target.checked);
+});
+</script>
+</body>
+</html>

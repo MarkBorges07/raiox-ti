@@ -1,0 +1,4 @@
+# Nunca versionar export de senhas. Isso aqui é texto puro.
+*.csv
+*.txt
+*.html
